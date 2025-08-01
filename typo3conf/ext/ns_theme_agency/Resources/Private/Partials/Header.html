@@ -1,0 +1,92 @@
+
+<nav
+  class="navbar navbar-expand-lg navbar-dark fixed-top justify-content-around"
+  id="mainNav"
+>
+  <div class="row">
+    <f:if condition="{settings.logo}">
+      <f:then>
+        <f:link.page
+          pageUid="{f:cObject(typoscriptObjectPath: 'lib.rootPageId')}"
+          class="navbar-brand js-scroll-trigger"
+        >
+          <img
+            src="{settings.logo}"
+            alt="logo"
+            class="angency-logo"
+            style="margin-right: 55px"
+          />
+          <f:if condition="{settings.logo_text}">{settings.logo_text}</f:if>
+        </f:link.page>
+      </f:then>
+      <f:else>
+        <f:link.page
+          pageUid="{f:cObject(typoscriptObjectPath: 'lib.rootPageId')}"
+          class="navbar-brand js-scroll-trigger"
+        >
+          {settings.logo_text}
+        </f:link.page>
+      </f:else>
+    </f:if>
+    <button
+      class="navbar-toggler navbar-toggler-right"
+      type="button"
+      data-toggle="collapse"
+      data-target="#navbarResponsive"
+      aria-controls="navbarResponsive"
+      aria-label="Toggle navigation"
+    >
+      <f:translate key="header.menu" extensionName="ns_theme_agency" />
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarResponsive">
+      <f:render
+        section="MainMenu"
+        arguments="{MainMenu: MainMenu, data:data}"
+      />
+    </div>
+  </div>
+</nav>
+
+<f:section name="MainMenu">
+  <ul class="navbar-nav text-uppercase ml-auto">
+    <li class="nav-item">
+      <a
+        href="/rca_website"
+        class="nav-link js-scroll-trigger fs-5"
+        style="font-size: 0.8rem !important"
+      >
+        Home
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        href="about-rca"
+        class="nav-link js-scroll-trigger fs-5"
+        style="font-size: 0.8rem !important"
+      >
+        About 
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        href="news"
+        class="nav-link js-scroll-trigger fs-5"
+        style="font-size: 0.8rem !important"
+      >
+        Projects
+        
+      </a>
+    </li>
+    <li class="nav-item">
+      <a
+        href="contact"
+        class="nav-link js-scroll-trigger fs-5"
+        style="font-size: 0.8rem !important"
+      >
+        Contact Us
+      </a>
+    </li>
+  </ul>
+</f:section>

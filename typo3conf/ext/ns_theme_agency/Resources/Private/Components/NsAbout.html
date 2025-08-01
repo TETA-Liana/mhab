@@ -1,0 +1,45 @@
+<html
+  data-namespace-typo3-fluid="true"
+  xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+>
+  <div
+    class="stakeholders {f:if(condition: '{content.check}==1', then: 'bg-light')}"
+  >
+    <div
+      class="container {f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}"
+    >
+      <div class="row">
+        <div class="col-lg-12 text-center">
+          <f:if condition="{content.headline}">
+            <h2 class="stakeholders-heading text-uppercase">
+              {content.headline}
+            </h2>
+          </f:if>
+          <f:if condition="{content.subHeadline}">
+            <p class="stakeholders-description text-muted mx-auto">
+              {content.subHeadline}
+            </p>
+          </f:if>
+        </div>
+      </div>
+
+      <div class="row partners-grid">
+        <f:for each="{content.gallery}" as="partner" iteration="i">
+          <div class="col-md-4 col-lg-2 mb-4">
+            <div class="partner-item text-center">
+              <f:if condition="{partner.image}">
+                <f:image
+                  src="{partner.image}"
+                  class="img-fluid"
+                  alt="{partner.title}"
+                  width="200c"
+                  height="auto"
+                />
+              </f:if>
+            </div>
+          </div>
+        </f:for>
+      </div>
+    </div>
+  </div>
+</html>

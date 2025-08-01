@@ -1,0 +1,58 @@
+<html
+  xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+  xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+  xmlns:rx="http://typo3.org/ns/Reelworx/RxShariff/ViewHelper"
+  data-namespace-typo3-fluid="true"
+>
+  <f:layout name="Detail" />
+
+  <f:section name="content">
+    <f:if condition="{newsItem}">
+      <f:then>
+        <div class="news-detail-container">
+          <div class="header">
+            <h1 itemprop="headline">{newsItem.title}</h1>
+          </div>
+
+          <n:renderMedia
+            news="{newsItem}"
+            imgClass="img-responsive"
+            videoClass="video-wrapper"
+            audioClass="audio-wrapper"
+          >
+            <f:if condition="{newsItem.teaser}">
+              <div class="teaser-text" itemprop="description">
+                <f:format.html>{newsItem.teaser}</f:format.html>
+              </div>
+            </f:if>
+            <f:if condition="{newsItem.mediaPreviews}">
+              <div class="news-img-wrap">
+                <n:link
+                  newsItem="{newsItem}"
+                  settings="{settings}"
+                  title="{newsItem.title}"
+                >
+                  <f:alias map="{mediaElement: newsItem.mediaPreviews.0}">
+                    <f:image
+                      image="{mediaElement}"
+                      title="{mediaElement.originalResource.title}"
+                      alt="{mediaElement.originalResource.alternative}"
+                      loading="{settings.list.media.image.lazyLoading}"
+                      maxWidth="{f:if(condition: settings.media.maxWidth, then: settings.media.maxWidth, else: settings.list.media.image.maxWidth)}"
+                      maxHeight="{f:if(condition: settings.media.maxHeight, then: settings.media.maxHeight, else: settings.list.media.image.maxHeight)}"
+                    />
+                  </f:alias>
+                </n:link>
+              </div>
+            </f:if>
+
+            <div class="news-text-wrap" itemprop="articleBody">
+              <f:format.html>{newsItem.bodytext}</f:format.html>
+            </div>
+          </n:renderMedia>
+        </div>
+      </f:then>
+      <f:else> </f:else>
+    </f:if>
+  </f:section>
+</html>

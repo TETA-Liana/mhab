@@ -1,0 +1,62 @@
+# Includes Basic Configuration of website
+@import "EXT:ns_theme_agency/Configuration/TypoScript/Configuration"
+
+# Includes EXT:Form Configuration
+@import "EXT:ns_theme_agency/Configuration/TypoScript/Extensions/Form"
+
+# Includes EXT:Fluid Configuration
+@import "EXT:ns_theme_agency/Configuration/TypoScript/Extensions/Fluid"
+
+# Includes Page Configuration
+@import "EXT:ns_theme_agency/Configuration/TypoScript/Page"
+
+tt_content {
+    ns_file_list =< lib.contentElement
+    ns_file_list {
+        templateName = NsFileList
+        
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\FilesProcessor
+            10 {
+                references.fieldName = file_collection
+                collections.field = file_collection
+                sorting = name
+                sorting.direction = asc
+                as = files
+            }
+        }
+    }
+}
+
+# Add a files library that can be used anywhere
+lib.folderFiles = FILES
+lib.folderFiles {
+    references {
+        folder = fileadmin/user_upload/publications/
+        # Optionally filter by file extension
+        extensionList = pdf,doc,docx
+    }
+    begin = 0
+    maxItems = 100
+    renderObj = COA
+    renderObj {
+        10 = TEXT
+        10 {
+            data = file:current:name
+            wrap = <td>|</td>
+        }
+        20 = TEXT
+        20 {
+            data = file:current:size
+            wrap = <td>|</td>
+        }
+        30 = TEXT
+        30 {
+            data = file:current:modification_date
+            strftime = %B %d, %Y
+            wrap = <td>|</td>
+        }
+        wrap = <tr>|</tr>
+    }
+    stdWrap.wrap = <table class="table"><thead><tr><th>Title</th><th>Size</th><th>Modified</th></tr></thead><tbody>|</tbody></table>
+}

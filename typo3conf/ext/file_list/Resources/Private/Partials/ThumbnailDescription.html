@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:if condition="{breadcrumb}">
+    <f:render partial="Breadcrumb" arguments="{breadcrumb: breadcrumb}" />
+</f:if>
+
+<div class="file-list-container">
+    <div class="file-list-header">
+        <div class="file-list-header-title"><f:translate key="title" default="Title" /></div>
+        <div class="file-list-header-info"><f:translate key="info" default="Info" /></div>
+        <div class="file-list-header-modified"><f:translate key="modified" default="Modified" /></div>
+    </div>
+    
+    <f:if condition="{parent}">
+        <div class="file-list-item">
+            <f:render partial="ThumbnailDescription/ParentFolder" arguments="{folder: parent}" />
+        </div>
+    </f:if>
+    
+    <f:for each="{folders}" as="folder">
+        <div class="file-list-item">
+            <f:render partial="ThumbnailDescription/Folder" arguments="{folder: folder}" />
+        </div>
+    </f:for>
+
+    <f:for each="{files}" as="file">
+        <div class="file-list-item">
+            <f:render partial="ThumbnailDescription/File" arguments="{file: file, newTimestamp: newTimestamp}" />
+        </div>
+    </f:for>
+</div>
+
+</html>

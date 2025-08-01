@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<div class="file-list-row">
+    <div class="file-list-column file-list-title">
+        <div class="file-icon">
+            <f:link.action action="list" arguments="{path: folder.identifier}">
+                <img src="{f:uri.resource(path:'Icons/Folders/folder_thumbnail.png')}" width="24" height="24" />
+            </f:link.action>
+        </div>
+        <div class="file-title">
+            <f:link.action action="list" arguments="{path: folder.identifier}">{folder.name}</f:link.action>
+        </div>
+    </div>
+    <div class="file-list-column file-list-info">
+        <p class="file-description">
+            <f:switch expression="{folder.files -> f:count()}">
+                <f:case value="0">
+                    <f:translate key="directory_size.no_files" />
+                </f:case>
+                <f:case value="1">
+                    {folder.files -> f:count()} <f:translate key="directory_size.one_file" />
+                </f:case>
+                <f:defaultCase>
+                    {folder.files -> f:count()} <f:translate key="directory_size.multiple_files" />
+                </f:defaultCase>
+            </f:switch>
+        </p>
+    </div>
+    <div class="file-list-column file-list-modified">
+        <!-- Folders typically don't show modification date in this view -->
+    </div>
+</div>
+
+</html>
