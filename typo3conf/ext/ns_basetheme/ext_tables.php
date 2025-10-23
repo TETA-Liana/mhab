@@ -61,9 +61,7 @@ if (version_compare(TYPO3_branch, '9.0', '>')) {
 }
 
 // Add Custom TYPO3 Backend Login Screen
-if (empty($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['backend']['loginBackgroundImage'])) {
-    $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['backend']['loginBackgroundImage'] = 'EXT:ns_basetheme/Resources/Public/Images/BackendLogin/TYPO3-Rise-Background-2022.png';
-}
+// Background image can be configured in backend settings
 
 // if Mask installed
 if (array_key_exists('tx_mask_animation',$GLOBALS['TCA']['tt_content']['columns'])){

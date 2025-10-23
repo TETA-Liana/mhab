@@ -50,7 +50,7 @@ ns_basetheme {
             logo_height =
 
             #cat = ns_basetheme/100/04; type=string; label=Logo Text: Set your website name, If logo image not found then display this Logo text.
-            logo_text =
+            logo_text = MHABTECH
 
             #cat = ns_basetheme/100/05; type=string; label=Favicon: Go to Filelist > Upload your favicon image and set file path here eg., /fileadmin/images/favicon.png
             favicon =
@@ -65,7 +65,7 @@ ns_basetheme {
             rootpage = 1
 
             #cat = ns_basetheme/120/01; type=string; label=Copyright Text: Write down your footer's copyright content
-            copyright = Copyright
+            copyright = Copyright © {currentYear} MHABTECH. All rights reserved.
 
             #cat = ns_basetheme/120/02; type=boolean; label=Back To Top: You can enable or disable back to top button at bottom-right corner
             back_to_top = 0

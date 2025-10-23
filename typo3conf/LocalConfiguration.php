@@ -1,32 +1,39 @@
 <?php
 return [
     'BE' => [
-        'debug' => false,
+        'debug' => true,
         'explicitADmode' => 'explicitAllow',
         'installToolPassword' => '',
         'passwordHashing' => [
             'className' => 'TYPO3\\CMS\\Core\\Crypto\\PasswordHashing\\Argon2iPasswordHash',
             'options' => [],
         ],
+        'FE' => [
+        'debug' => true,
     ],
-    'DB' => [
-        'Connections' => [
-            'Default' => [
+    'SYS' => [
+        'devIPmask' => '*',
+        'displayErrors' => 1,
+    ],
+    ],
+   'DB' => [
+    'Connections' => [
+        'Default' => [
+            'charset' => 'utf8mb4',
+            'dbname' => 'rca_website',
+            'driver' => 'mysqli',
+            'host' => 'localhost',
+            'user' => 'root',
+            'password' => 'usanase',
+            'port' => 3306,
+            'tableoptions' => [
                 'charset' => 'utf8mb4',
-                'dbname' => 'rca_website',
-                'driver' => 'mysqli',
-                'user' => 'root',
-                'host' => '127.0.0.1',
-                'password' => 'usanase',
-                'port' => 3306,
-                'tableoptions' => [
-                    'charset' => 'utf8mb4',
-                    'collate' => 'utf8mb4_unicode_ci',
-                ],
-                'user' => 'root',
+                'collate' => 'utf8mb4_unicode_ci',
             ],
         ],
+        'user' => 'root',
     ],
+],
     'EXTENSIONS' => [
         'backend' => [
             'backendFavicon' => '',
@@ -137,6 +144,10 @@ return [
                 ],
             ],
         ],
+        'displayErrors' => 1,
+'devIPmask' => '*',
+'systemLogLevel' => 0,
+
         'devIPmask' => '',
         'displayErrors' => 0,
         'encryptionKey' => 'f489f9ceebc4bcd6519db6afe240b0f9ffd762da558a283e8bfd411456186a71707740189be4a6881574d22e816428c6',

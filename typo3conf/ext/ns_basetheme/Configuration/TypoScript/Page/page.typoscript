@@ -188,10 +188,11 @@ lib {
         }
     }
 
-    // Get rootPageId
-    rootPageId = TEXT
-    rootPageId {
-        data = leveluid : 0
+    // Get site title from site configuration
+    siteTitle = TEXT
+    siteTitle {
+        data = site:websiteTitle
+        htmlSpecialChars = 1
     }
 
     // Lazyload

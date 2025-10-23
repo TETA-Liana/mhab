@@ -1,6 +1,6 @@
 <?php
 
-class layout_General_html_cf5b55f3407f0f1c5fe6a7e1a79b4496c10d2e71 extends \TYPO3Fluid\Fluid\Core\Compiler\AbstractCompiledTemplate {
+class partial_Widget_Button_5a4f9f07f1be1afbf7ad661b3d181d4db8680a79 extends \TYPO3Fluid\Fluid\Core\Compiler\AbstractCompiledTemplate {
 
 public function getLayoutName(\TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface $renderingContext) {
 $self = $this;
@@ -24,9 +24,9 @@ $renderingContext->getViewHelperResolver()->addNamespaces(array (
   array (
     0 => 'TYPO3\\CMS\\Form\\ViewHelpers',
   ),
-  'n' => 
+  'dashboard' => 
   array (
-    0 => 'GeorgRinger\\News\\ViewHelpers',
+    0 => 'TYPO3\\CMS\\Dashboard\\ViewHelpers',
   ),
 ));
 }
@@ -39,17 +39,32 @@ $self = $this;
 $output0 = '';
 
 $output0 .= '
-
 ';
 // Rendering ViewHelper TYPO3Fluid\Fluid\ViewHelpers\IfViewHelper
 $renderChildrenClosure2 = function() use ($renderingContext, $self) {
 $output6 = '';
 
 $output6 .= '
-	';
-// Rendering ViewHelper TYPO3\CMS\Fluid\ViewHelpers\Asset\CssViewHelper
+    ';
+// Rendering ViewHelper TYPO3\CMS\Dashboard\ViewHelpers\Widget\ButtonViewHelper
 $renderChildrenClosure8 = function() use ($renderingContext, $self) {
+// Rendering ViewHelper TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper
+$renderChildrenClosure11 = function() use ($renderingContext, $self) {
 return NULL;
+};
+$arguments10 = array();
+$arguments10['key'] = NULL;
+$arguments10['id'] = NULL;
+$arguments10['default'] = NULL;
+$arguments10['arguments'] = NULL;
+$arguments10['extensionName'] = NULL;
+$arguments10['languageKey'] = NULL;
+$arguments10['alternativeLanguageKeys'] = NULL;
+$array12 = array (
+);$arguments10['id'] = $renderingContext->getVariableProvider()->getByPath('button.title', $array12);
+$array13 = array (
+);$arguments10['default'] = $renderingContext->getVariableProvider()->getByPath('button.title', $array13);
+return call_user_func_array( function ($var) { return (is_string($var) || (is_object($var) && method_exists($var, '__toString')) ? htmlspecialchars((string) $var, ENT_QUOTES) : $var); }, [TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper::renderStatic($arguments10, $renderChildrenClosure11, $renderingContext)]);
 };
 $arguments7 = array();
 $arguments7['additionalAttributes'] = NULL;
@@ -64,26 +79,12 @@ $arguments7['title'] = NULL;
 $arguments7['accesskey'] = NULL;
 $arguments7['tabindex'] = NULL;
 $arguments7['onclick'] = NULL;
-$arguments7['as'] = NULL;
-$arguments7['crossorigin'] = NULL;
-$arguments7['disabled'] = NULL;
-$arguments7['href'] = NULL;
-$arguments7['hreflang'] = NULL;
-$arguments7['importance'] = NULL;
-$arguments7['integrity'] = NULL;
-$arguments7['media'] = NULL;
-$arguments7['referrerpolicy'] = NULL;
-$arguments7['rel'] = NULL;
-$arguments7['sizes'] = NULL;
-$arguments7['type'] = NULL;
-$arguments7['nonce'] = NULL;
-$arguments7['identifier'] = NULL;
-$arguments7['priority'] = false;
-$arguments7['identifier'] = 'ext-news';
+$arguments7['button'] = NULL;
 $array9 = array (
-);$arguments7['href'] = $renderingContext->getVariableProvider()->getByPath('settings.cssFile', $array9);
+);$arguments7['button'] = $renderingContext->getVariableProvider()->getByPath('button', $array9);
+$arguments7['class'] = 'widget-cta';
 
-$output6 .= TYPO3\CMS\Fluid\ViewHelpers\Asset\CssViewHelper::renderStatic($arguments7, $renderChildrenClosure8, $renderingContext);
+$output6 .= TYPO3\CMS\Dashboard\ViewHelpers\Widget\ButtonViewHelper::renderStatic($arguments7, $renderChildrenClosure8, $renderingContext);
 
 $output6 .= '
 ';
@@ -97,7 +98,7 @@ $arguments1['condition'] = false;
 // Rendering Array
 $array3 = array();
 $array4 = array (
-);$array3['0'] = $renderingContext->getVariableProvider()->getByPath('settings.cssFile', $array4);
+);$array3['0'] = $renderingContext->getVariableProvider()->getByPath('button', $array4);
 
 $expression5 = function($context) {return TYPO3Fluid\Fluid\Core\Parser\BooleanParser::convertNodeToBoolean($context["node0"]);};
 $arguments1['condition'] = TYPO3Fluid\Fluid\Core\Parser\SyntaxTree\BooleanNode::convertToBoolean(
@@ -112,29 +113,6 @@ $output0 .= TYPO3Fluid\Fluid\ViewHelpers\IfViewHelper::renderStatic($arguments1,
 
 $output0 .= '
 
-<div class="news">
-	';
-// Rendering ViewHelper TYPO3\CMS\Fluid\ViewHelpers\RenderViewHelper
-$renderChildrenClosure11 = function() use ($renderingContext, $self) {
-return NULL;
-};
-$arguments10 = array();
-$arguments10['section'] = NULL;
-$arguments10['partial'] = NULL;
-$arguments10['delegate'] = NULL;
-$arguments10['renderable'] = NULL;
-$arguments10['arguments'] = array (
-);
-$arguments10['optional'] = false;
-$arguments10['default'] = NULL;
-$arguments10['contentAs'] = NULL;
-$arguments10['debug'] = true;
-$arguments10['section'] = 'content';
-
-$output0 .= TYPO3\CMS\Fluid\ViewHelpers\RenderViewHelper::renderStatic($arguments10, $renderChildrenClosure11, $renderingContext);
-
-$output0 .= '
-</div>
 ';
 
 return $output0;

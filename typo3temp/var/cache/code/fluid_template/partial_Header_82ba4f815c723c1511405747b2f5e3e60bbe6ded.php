@@ -1,6 +1,6 @@
 <?php
 
-class partial_Header_f72ff1d5abc651f59deaedc1660fa533e4db8393 extends \TYPO3Fluid\Fluid\Core\Compiler\AbstractCompiledTemplate {
+class partial_Header_82ba4f815c723c1511405747b2f5e3e60bbe6ded extends \TYPO3Fluid\Fluid\Core\Compiler\AbstractCompiledTemplate {
 
 public function getLayoutName(\TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface $renderingContext) {
 $self = $this;
@@ -82,7 +82,7 @@ public function render(\TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterfac
 $self = $this;
 $output0 = '';
 
-$output0 .= '<!-- Navigation -->
+$output0 .= '
 <nav
   class="navbar navbar-expand-lg navbar-dark fixed-top justify-content-around"
   id="mainNav"
